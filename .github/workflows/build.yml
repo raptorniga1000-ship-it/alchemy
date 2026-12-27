@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o "*.zip"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,6 +14,7 @@ jobs:
         with:
           gradle-version: 8.1.1
       - run: gradle build
+      - run: unzip -l build/libs/*.jar | grep AlchemyMod.class
       - uses: actions/upload-artifact@v4
         with:
           name: alchemy-mod
